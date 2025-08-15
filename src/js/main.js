@@ -2,23 +2,23 @@
 
 // Slide Show
 document.addEventListener("DOMContentLoaded", function () {
-    // Chỉ chạy Slide Show nếu trang là index.html (tiêu đề chứa "Du Lịch Việt Nam")
-    if (document.querySelector('title').textContent.includes('Du Lịch Việt Nam')) {
 
-        let currentSlide = 0;
+
         const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
 
-        // if (slides.length === 0) {
-        //     console.warn("Không tìm thấy phần tử có class 'slide'. Vui lòng thêm vào HTML.");
-        //     return;
-        // };
+        if (slides.length === 0) {
+            return;
+        };
 
+        //Funtion show slide
         function showSlide(n) {
             slides[currentSlide].classList.remove('active');
             currentSlide = (n + slides.length) % slides.length; //Set ảnh vị trí n khi hết quay lại từ đầu
             slides[currentSlide].classList.add('active');
         };
 
+        // Funtion cho button
         function changeSlide(direction) {
             showSlide(currentSlide + direction);
         };
@@ -30,14 +30,14 @@ document.addEventListener("DOMContentLoaded", function () {
         window.changeSlide = changeSlide;
         // Tự động chuyển sau 3 giây
         setInterval(() => changeSlide(1), 3000);
-    }
-});
+        });
 
-
-function searchSubmit() {
-    console.log("Click submitted");
-    alert("Click Submit button");
-};
+        //Nút submit tìm kiếm
+        function searchSubmit() {
+            const keyword = document.querySelector('');
+            console.log("Click submitted");
+        alert("Click Submit button");
+        };
 
 // contact.html
 // Validate form
@@ -54,8 +54,8 @@ document.addEventListener("submit", (e) => {
         const message = document.getElementById("message").value;
 
         const validateEmail = (email) => {
-            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return regex.test(email);
+            const regexp = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regexp.test(email);
         };
 
         if (!name) {
@@ -66,7 +66,7 @@ document.addEventListener("submit", (e) => {
             alert("Email không hợp lệ!");
             return;
         }
-        if (isNaN(age) || age < 16) {
+        if (age < 16) {
             alert("Tuoi không hợp lệ!");
             return;
         }

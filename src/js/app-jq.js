@@ -35,7 +35,7 @@ $(document).ready(function () {
             method: "GET",  //method
             dataType: "json", // Kiểu dữ liệu
             success: function (data) {
-                let html = "";
+                let html = " ";
                 $.each(data, function (i, item) {
                     // đoạn HTML thay thế
                     html += `<figure class="gallery-item" data-category="${item.category}">
